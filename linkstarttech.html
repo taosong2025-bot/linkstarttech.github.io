@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkStart Tech - Plataforma Empresarial B2B</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #f4f7fc;
+        }
+        header {
+            background: #1a2340;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #00d8ff;
+        }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .cart-btn {
+            background: #00d8ff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .hero {
+            background: linear-gradient(to right, #1a2340, #2a3a5f);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        section {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .titulo {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #1a2340;
+            border-left: 4px solid #00d8ff;
+            padding-left: 12px;
+        }
+        .categoria {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .cat-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        .productos {
+            padding: 25px;
+        }
+        .producto {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .producto:last-child {
+            border-bottom: none;
+        }
+        .producto h3 {
+            font-size: 16px;
+        }
+        .producto p {
+            color: #00d8ff;
+            font-weight: bold;
+        }
+        .producto button {
+            background: #00d8ff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .caja {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .faq-item {
+            margin-bottom: 15px;
+        }
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+            transition: right 0.3s ease;
+            z-index: 100;
+            padding: 30px;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .close-cart {
+            cursor: pointer;
+            font-size: 24px;
+        }
+        .cart-list {
+            max-height: 55vh;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-total {
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .cart-buttons button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            background: #00d8ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        footer {
+            background: #1a2340;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">LinkStart Tech</div>
+    <nav>
+        <a href="#cat1">IA Predictiva</a>
+        <a href="#cat2">Blockchain</a>
+        <a href="#cat3">Ecosistema</a>
+        <a href="#empresa">Empresa</a>
+        <a href="#faq">FAQ</a>
+        <a class="cart-btn" onclick="abrirCarrito()">🛒 Carrito</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Conectando inteligentemente el futuro de los negocios</h1>
+    <p>Plataforma B2B con IA y blockchain</p>
+</div>
+
+<!-- Categoría 1 -->
+<section id="cat1">
+    <div class="titulo">Categoría 1: IA Predictiva</div>
+    <div class="categoria">
+        <img class="cat-img" src="https://picsum.photos/seed/IA-PREDICTIVA/1000/300">
+        <div class="productos">
+            <div class="producto">
+                <h3>Recomendaciones Inteligentes</h3>
+                <p>299 €</p>
+                <button onclick="agregarCarrito('Recomendaciones Inteligentes',299)">Añadir</button>
+            </div>
+            <div class="producto">
+                <h3>Aprendizaje Continuo</h3>
+                <p>399 €</p>
+                <button onclick="agregarCarrito('Aprendizaje Continuo',399)">Añadir</button>
+            </div>
+            <div class="producto">
+                <h3>Emparejamiento Rápido</h3>
+                <p>199 €</p>
+                <button onclick="agregarCarrito('Emparejamiento Rápido',199)">Añadir</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categoría 2 -->
+<section id="cat2">
+    <div class="titulo">Categoría 2: Blockchain y Confianza</div>
+    <div class="categoria">
+        <img class="cat-img" src="https://picsum.photos/seed/BLOCKCHAIN/1000/300">
+        <div class="productos">
+            <div class="producto">
+                <h3>Registros Inmutables</h3>
+                <p>349 €</p>
+                <button onclick="agregarCarrito('Registros Inmutables',349)">Añadir</button>
+            </div>
+            <div class="producto">
+                <h3>Contratos Inteligentes</h3>
+                <p>449 €</p>
+                <button onclick="agregarCarrito('Contratos Inteligentes',449)">Añadir</button>
+            </div>
+            <div class="producto">
+                <h3>Puntuación de Confianza</h3>
+                <p>249 €</p>
+                <button onclick="agregarCarrito('Puntuación de Confianza',249)">Añadir</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categoría 3 -->
+<section id="cat3">
+    <div class="titulo">Categoría 3: Ecosistema Integral</div>
+    <div class="categoria">
+        <img class="cat-img" src="https://picsum.photos/seed/ECOSISTEMA/1000/300">
+        <div class="productos">
+            <div class="producto">
+                <h3>Proceso Completo</h3>
+                <p>399 €</p>
+                <button onclick="agregarCarrito('Proceso Completo',399)">Añadir</button>
+            </div>
+            <div class="producto">
+                <h3>Servicios Legales</h3>
+                <p>299 €</p>
+                <button onclick="agregarCarrito('Servicios Legales',299)">Añadir</button>
+            </div>
+            <div class="producto">
+                <h3>Enfoque Sectorial</h3>
+                <p>199 €</p>
+                <button onclick="agregarCarrito('Enfoque Sectorial',199)">Añadir</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DATOS DE LA EMPRESA -->
+<section id="empresa">
+    <div class="titulo">Datos de la Empresa</div>
+    <div class="caja">
+        <p><strong>Empresa:</strong> LinkStart Tech</p>
+        <p><strong>Actividad:</strong> Plataforma B2B de colaboración empresarial con IA y blockchain</p>
+        <p><strong>Correo:</strong> business@linkstarttech.com</p>
+        <p><strong>Teléfono:</strong> +34 900 123 456</p>
+        <p><strong>Página web:</strong> www.linkstarttech.com</p>
+    </div>
+</section>
+
+<!-- PREGUNTAS FRECUENTES (FAQ) -->
+<section id="faq">
+    <div class="titulo">Preguntas Frecuentes</div>
+    <div class="caja">
+        <div class="faq-item">
+            <strong>¿Qué es LinkStart Tech?</strong>
+            <p>Plataforma B2B que conecta empresas mediante inteligencia artificial y blockchain.</p>
+        </div>
+        <div class="faq-item">
+            <strong>¿Cómo se garantiza la seguridad?</strong>
+            <p>Usamos tecnología blockchain con registros inmutables y contratos inteligentes.</p>
+        </div>
+        <div class="faq-item">
+            <strong>¿Cómo comprar los servicios?</strong>
+            <p>Añade los servicios al carrito y pulsa Confirmar compra.</p>
+        </div>
+        <div class="faq-item">
+            <strong>¿Para qué sectores sirve?</strong>
+            <p>Es válida para cualquier sector empresarial.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CARRITO -->
+<div class="cart-modal" id="carritoModal">
+    <div class="cart-header">
+        <span>Carrito de servicios</span>
+        <span class="close-cart" onclick="cerrarCarrito()">×</span>
+    </div>
+    <div class="cart-list" id="listaCarrito"></div>
+    <div class="cart-total" id="totalCarrito">Total: 0 €</div>
+    <div class="cart-buttons">
+        <button onclick="vaciarCarrito()">Vaciar carrito</button>
+        <button onclick="comprar()">Confirmar compra</button>
+    </div>
+</div>
+
+<footer>© 2025 LinkStart Tech</footer>
+
+<script>
+    let carrito = [];
+    const modal = document.getElementById("carritoModal");
+    const lista = document.getElementById("listaCarrito");
+    const total = document.getElementById("totalCarrito");
+
+    function abrirCarrito() { modal.style.right = "0"; }
+    function cerrarCarrito() { modal.style.right = "-400px"; }
+
+    function agregarCarrito(nombre, precio) {
+        carrito.push({ nombre, precio });
+        actualizarCarrito();
+        abrirCarrito();
+    }
+
+    function actualizarCarrito() {
+        lista.innerHTML = "";
+        let suma = 0;
+        carrito.forEach(item => {
+            suma += item.precio;
+            lista.innerHTML += `<div class="cart-item"><span>${item.nombre}</span><span>${item.precio} €</span></div>`;
+        });
+        total.innerText = "Total: " + suma + " €";
+    }
+
+    function vaciarCarrito() {
+        carrito = [];
+        actualizarCarrito();
+    }
+
+    function comprar() {
+        if (carrito.length === 0) {
+            alert("El carrito está vacío");
+            return;
+        }
+        alert("¡Compra realizada con éxito!");
+        vaciarCarrito();
+        cerrarCarrito();
+    }
+</script>
+
+</body>
+</html>
